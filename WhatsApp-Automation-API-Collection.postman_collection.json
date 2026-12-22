@@ -1,0 +1,1263 @@
+{
+  "info": {
+    "name": "WhatsApp Automation API Collection",
+    "description": "Complete API endpoints for WhatsApp Automation - WhatsApp API Gateway",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Create API Key",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"my-new-key\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:2785/api/auth/api-keys",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "auth", "api-keys"]
+            }
+          }
+        },
+        {
+          "name": "List All API Keys",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/auth/api-keys",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "auth", "api-keys"]
+            }
+          }
+        },
+        {
+          "name": "Get API Key by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/auth/api-keys/{{keyId}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "auth", "api-keys", "{{keyId}}"]
+            }
+          }
+        },
+        {
+          "name": "Validate API Key",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/auth/validate",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "auth", "validate"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sessions",
+      "item": [
+        {
+          "name": "Create Session",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"my-bot\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:2785/api/sessions",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions"]
+            }
+          }
+        },
+        {
+          "name": "Get All Sessions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/sessions",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions"]
+            }
+          }
+        },
+        {
+          "name": "Get Session by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}"]
+            }
+          }
+        },
+        {
+          "name": "Start Session",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/start",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "start"]
+            }
+          }
+        },
+        {
+          "name": "Stop Session",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/stop",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "stop"]
+            }
+          }
+        },
+        {
+          "name": "Get QR Code",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/qr",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "qr"]
+            }
+          }
+        },
+        {
+          "name": "Delete Session",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Session Stats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/stats/overview",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "stats", "overview"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Messages",
+      "item": [
+        {
+          "name": "Send Text Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"1234567890@c.us\",\n  \"text\": \"Hello from WhatsApp Automation!\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/messages/send-text",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "messages", "send-text"]
+            }
+          }
+        },
+        {
+          "name": "Send Image",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"1234567890@c.us\",\n  \"imageUrl\": \"https://example.com/image.jpg\",\n  \"caption\": \"Check this out!\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/messages/send-image",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "messages", "send-image"]
+            }
+          }
+        },
+        {
+          "name": "Send Video",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"1234567890@c.us\",\n  \"videoUrl\": \"https://example.com/video.mp4\",\n  \"caption\": \"Check this video!\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/messages/send-video",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "messages", "send-video"]
+            }
+          }
+        },
+        {
+          "name": "Send Audio",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"1234567890@c.us\",\n  \"audioUrl\": \"https://example.com/audio.mp3\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/messages/send-audio",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "messages", "send-audio"]
+            }
+          }
+        },
+        {
+          "name": "Send Document",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"1234567890@c.us\",\n  \"documentUrl\": \"https://example.com/document.pdf\",\n  \"fileName\": \"document.pdf\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/messages/send-document",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "messages", "send-document"]
+            }
+          }
+        },
+        {
+          "name": "Send Location",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"1234567890@c.us\",\n  \"latitude\": 40.7128,\n  \"longitude\": -74.0060,\n  \"name\": \"New York\",\n  \"address\": \"New York, NY, USA\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/messages/send-location",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "messages", "send-location"]
+            }
+          }
+        },
+        {
+          "name": "Send Contact",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"1234567890@c.us\",\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"phoneNumber\": \"1234567890\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/messages/send-contact",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "messages", "send-contact"]
+            }
+          }
+        },
+        {
+          "name": "Send Sticker",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"1234567890@c.us\",\n  \"stickerUrl\": \"https://example.com/sticker.webp\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/messages/send-sticker",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "messages", "send-sticker"]
+            }
+          }
+        },
+        {
+          "name": "Reply to Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"1234567890@c.us\",\n  \"messageId\": \"message-id-here\",\n  \"text\": \"This is a reply\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/messages/reply",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "messages", "reply"]
+            }
+          }
+        },
+        {
+          "name": "React to Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"1234567890@c.us\",\n  \"messageId\": \"message-id-here\",\n  \"emoji\": \"👍\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/messages/react",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "messages", "react"]
+            }
+          }
+        },
+        {
+          "name": "Delete Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"1234567890@c.us\",\n  \"messageId\": \"message-id-here\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/messages/delete",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "messages", "delete"]
+            }
+          }
+        },
+        {
+          "name": "Get Messages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/messages",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "messages"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Contacts",
+      "item": [
+        {
+          "name": "Get All Contacts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/contacts",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "contacts"]
+            }
+          }
+        },
+        {
+          "name": "Get Contact by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/contacts/{{contactId}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "contacts", "{{contactId}}"]
+            }
+          }
+        },
+        {
+          "name": "Check Contact Number",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/contacts/check/1234567890",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "contacts", "check", "1234567890"]
+            }
+          }
+        },
+        {
+          "name": "Get Contact Profile Picture",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/contacts/{{contactId}}/profile-picture",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "contacts", "{{contactId}}", "profile-picture"]
+            }
+          }
+        },
+        {
+          "name": "Block Contact",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/contacts/{{contactId}}/block",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "contacts", "{{contactId}}", "block"]
+            }
+          }
+        },
+        {
+          "name": "Unblock Contact",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/contacts/{{contactId}}/block",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "contacts", "{{contactId}}", "block"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Groups",
+      "item": [
+        {
+          "name": "Get All Groups",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/groups",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "groups"]
+            }
+          }
+        },
+        {
+          "name": "Get Group by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/groups/{{groupId}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "groups", "{{groupId}}"]
+            }
+          }
+        },
+        {
+          "name": "Create Group",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"My Group\",\n  \"participants\": [\"1234567890@c.us\", \"0987654321@c.us\"]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/groups",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "groups"]
+            }
+          }
+        },
+        {
+          "name": "Add Participants",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"participants\": [\"1234567890@c.us\"]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/groups/{{groupId}}/participants",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "groups", "{{groupId}}", "participants"]
+            }
+          }
+        },
+        {
+          "name": "Remove Participants",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"participants\": [\"1234567890@c.us\"]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/groups/{{groupId}}/participants",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "groups", "{{groupId}}", "participants"]
+            }
+          }
+        },
+        {
+          "name": "Promote Participant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"participants\": [\"1234567890@c.us\"]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/groups/{{groupId}}/participants/promote",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "groups", "{{groupId}}", "participants", "promote"]
+            }
+          }
+        },
+        {
+          "name": "Demote Participant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"participants\": [\"1234567890@c.us\"]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/groups/{{groupId}}/participants/demote",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "groups", "{{groupId}}", "participants", "demote"]
+            }
+          }
+        },
+        {
+          "name": "Update Group Subject",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subject\": \"New Group Name\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/groups/{{groupId}}/subject",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "groups", "{{groupId}}", "subject"]
+            }
+          }
+        },
+        {
+          "name": "Update Group Description",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"New group description\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/groups/{{groupId}}/description",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "groups", "{{groupId}}", "description"]
+            }
+          }
+        },
+        {
+          "name": "Leave Group",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/groups/{{groupId}}/leave",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "groups", "{{groupId}}", "leave"]
+            }
+          }
+        },
+        {
+          "name": "Get Group Invite Code",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/groups/{{groupId}}/invite-code",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "groups", "{{groupId}}", "invite-code"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Webhooks",
+      "item": [
+        {
+          "name": "Create Webhook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com/webhook\",\n  \"events\": [\"message\", \"session.status\"]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/webhooks",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "webhooks"]
+            }
+          }
+        },
+        {
+          "name": "Get All Webhooks",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/webhooks",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "webhooks"]
+            }
+          }
+        },
+        {
+          "name": "Get Webhook by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/webhooks/{{webhookId}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "webhooks", "{{webhookId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Webhook",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com/webhook-updated\",\n  \"events\": [\"message\", \"session.status\", \"contact.update\"]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/webhooks/{{webhookId}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "webhooks", "{{webhookId}}"]
+            }
+          }
+        },
+        {
+          "name": "Test Webhook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/webhooks/{{webhookId}}/test",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "webhooks", "{{webhookId}}", "test"]
+            }
+          }
+        },
+        {
+          "name": "Delete Webhook",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/sessions/{{sessionId}}/webhooks/{{webhookId}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "sessions", "{{sessionId}}", "webhooks", "{{webhookId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health & Status",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "health"]
+            }
+          }
+        },
+        {
+          "name": "Liveness Check",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/health/live",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "health", "live"]
+            }
+          }
+        },
+        {
+          "name": "Readiness Check",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/health/ready",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "health", "ready"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Statistics",
+      "item": [
+        {
+          "name": "Overview Stats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/stats/overview",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "stats", "overview"]
+            }
+          }
+        },
+        {
+          "name": "Messages Stats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/stats/messages",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "stats", "messages"]
+            }
+          }
+        },
+        {
+          "name": "Session Stats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "dev-admin-key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:2785/api/stats/sessions/{{sessionId}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "2785",
+              "path": ["api", "stats", "sessions", "{{sessionId}}"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "sessionId",
+      "value": "replace-with-session-id",
+      "type": "string"
+    },
+    {
+      "key": "contactId",
+      "value": "replace-with-contact-id",
+      "type": "string"
+    },
+    {
+      "key": "groupId",
+      "value": "replace-with-group-id",
+      "type": "string"
+    },
+    {
+      "key": "webhookId",
+      "value": "replace-with-webhook-id",
+      "type": "string"
+    },
+    {
+      "key": "keyId",
+      "value": "replace-with-api-key-id",
+      "type": "string"
+    }
+  ]
+}
